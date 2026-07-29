@@ -1,0 +1,164 @@
+.experiencesSection {
+  background-color: #ffffff;
+  padding: 4rem 2rem 4rem; /* Reduced padding */
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: left;
+  margin-bottom: 2rem; /* Reduced margin */
+}
+
+.header h2 {
+  font-size: 3.5rem; /* Reduced font size */
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin-bottom: 1rem;
+}
+
+.header p {
+  font-size: 1.25rem;
+  color: #86868b;
+  font-weight: 400;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 250px 250px; /* Small enough to fit on any laptop screen */
+  gap: 1.5rem;
+}
+
+.tallCard {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+}
+
+.regularCard {
+  grid-column: 2 / 3;
+}
+
+.bentoCard {
+  position: relative;
+  border-radius: 8px; /* Very subtle, premium rounding */
+  overflow: hidden;
+  cursor: pointer;
+  background: #000;
+}
+
+.cardBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 1;
+}
+
+.cardOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* A dark gradient that is strongest at the bottom so the white text pops */
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 100%);
+  z-index: 2;
+  transition: opacity 0.5s ease;
+}
+
+.bentoCard:hover .cardBg {
+  transform: scale(1.05); /* Premium slow zoom on hover */
+}
+
+.bentoCard:hover .cardOverlay {
+  opacity: 0.9;
+}
+
+.cardContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2.5rem; /* Reduced padding */
+  z-index: 3;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.cardContent h3 {
+  font-size: 2rem; /* Reduced font size */
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.tallCard .cardContent h3 {
+  font-size: 3rem; /* Reduced massive header */
+}
+
+.cardContent p {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #e5e5ea;
+  margin-bottom: 1.5rem;
+  max-width: 90%;
+  opacity: 0.9;
+}
+
+.exploreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bentoCard:hover .exploreBtn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1024px) {
+  .bentoGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .tallCard, .regularCard {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    height: 450px;
+  }
+  .cardContent p {
+    margin-bottom: 1rem;
+  }
+  .exploreBtn {
+    opacity: 1;
+    transform: none; /* Always show the button on mobile/tablet since hover is hard */
+  }
+}
+
+@media (max-width: 768px) {
+  .experiencesSection { padding: 5rem 1.5rem; }
+  .header h2 { font-size: 3rem; }
+  .header p { font-size: 1.25rem; }
+  .cardContent h3, .tallCard .cardContent h3 { font-size: 2rem; }
+  .cardContent { padding: 2rem; }
+}

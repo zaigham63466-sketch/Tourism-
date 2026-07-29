@@ -1,0 +1,181 @@
+.heroContainer {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #020617; /* Very dark slate, almost black */
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.stripsWrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  gap: 15px;
+  padding: 0 10px;
+  /* Darken the background images slightly to make text readable */
+  filter: brightness(0.65);
+}
+
+.stripColumn {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  /* The "light" shining from behind the projector */
+  background: #94a3b8; /* Slate 400 - gives a nice greyish-white backlight */
+  box-shadow: 0 0 30px rgba(0,0,0,1);
+}
+
+.stripTrack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px; /* Added horizontal padding to separate images from holes */
+  width: 100%;
+  will-change: transform;
+  /* The black film strip base and holes move WITH the track */
+  background: #000000;
+  /* Prevent the black background from spilling under the border */
+  background-clip: padding-box;
+  /* The dashes are black film. The gaps are transparent, showing the backlight! */
+  border-left: 20px dashed #000000;
+  border-right: 20px dashed #000000;
+}
+
+/* Add a vertical motion blur class that gets triggered when scrolling fast */
+.motionBlur {
+  filter: blur(2px);
+  transition: filter 0.2s ease;
+}
+
+.frame {
+  width: 100%;
+  height: 35vh; /* Each image takes about 1/3 of the screen height */
+  position: relative;
+  background: #111;
+  border: 4px solid #000;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* A slight sepia/warm tone can make it feel more vintage and cinematic */
+  filter: sepia(10%) contrast(1.1);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass through except on the content box */
+}
+
+.content {
+  padding: 3.5rem;
+  text-align: center;
+  max-width: 800px;
+  pointer-events: auto; /* Re-enable clicks here */
+}
+
+.title {
+  color: #ffffff;
+  font-size: 5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 2px 10px rgba(0,0,0,0.5);
+  margin-top: 0;
+}
+
+.subtitle {
+  color: #e2e8f0; /* Slate 200 */
+  font-size: 1.5rem;
+  margin-bottom: 3rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+}
+
+.primaryBtn {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.primaryBtn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(255,255,255,0.25);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.secondaryBtn {
+  background: rgba(255,255,255,0.05);
+  color: #ffffff;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.secondaryBtn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: #ffffff;
+  transform: translateY(-3px);
+}
+
+.spinningIcon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.75rem;
+  }
+  .stripsWrapper {
+    gap: 10px;
+  }
+  .stripColumn:nth-child(3) {
+    display: none; /* Hide 3rd column on small screens to avoid clutter */
+  }
+  .content {
+    padding: 2rem;
+    margin: 0 1.5rem;
+  }
+  .buttonGroup {
+    flex-direction: column;
+  }
+}

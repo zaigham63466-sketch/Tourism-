@@ -1,0 +1,70 @@
+.testimonialSection {
+  background-color: #000000;
+  padding: 12rem 2rem;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.quoteWrapper {
+  position: relative;
+}
+
+.quoteMark {
+  font-family: Georgia, serif;
+  font-size: 8rem;
+  color: #333336; /* Subtle, dark grey */
+  line-height: 0;
+  margin-bottom: 2rem;
+  user-select: none;
+}
+
+.quoteText {
+  font-size: 3.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 0 0 3rem 0;
+  color: #a1a1a6;
+}
+
+.highlight {
+  color: #ffffff;
+}
+
+.authorInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.authorName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.authorDetail {
+  font-size: 1rem;
+  color: #86868b;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .testimonialSection {
+    padding: 6rem 1.5rem;
+  }
+  .quoteText {
+    font-size: 2rem;
+  }
+}
